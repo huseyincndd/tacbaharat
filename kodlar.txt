@@ -1,0 +1,140 @@
+app.tsx: 
+import React from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Features from './components/Features';
+import ProductSection from './components/ProductSection';
+import AboutSection from './components/AboutSection';
+import Footer from './components/Footer';
+
+function App() {
+  return (
+    <div className="min-h-screen bg-brand-cream font-sans">
+      <Navbar />
+      <main>
+        <Hero />
+        <Features />
+        <ProductSection />
+        <AboutSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
+
+
+
+
+
+
+index.html:
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taç Baharat - Lezzetin Tacı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                red: '#581316', // Deep burgundy from the logo
+                gold: '#C5994C', // Gold from the logo
+                green: '#1F7A38', // Leaf green
+                cream: '#F9F5F0', // Light background
+              }
+            },
+            fontFamily: {
+              serif: ['Georgia', 'Times New Roman', 'serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      h1, h2, h3, h4, .font-serif {
+        font-family: 'Playfair Display', serif;
+      }
+      
+      /* Smooth scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-brand-cream text-gray-800 antialiased">
+    <div id="root"></div>
+  </body>
+</html>
+
+
+index.tsx:
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error("Could not find root element to mount to");
+}
+
+const root = ReactDOM.createRoot(rootElement);
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+
+metadata.json:
+{
+  "name": "Taç Baharat",
+  "description": "Premium spice e-commerce and corporate website featuring Taç Baharat's natural products.",
+  "requestFramePermissions": []
+}
+
+
+types.ts:
+export interface Product {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  image: string;
+  isNew?: boolean;
+  isBestSeller?: boolean;
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export enum SectionId {
+  HOME = 'home',
+  ABOUT = 'hakkimizda',
+  PRODUCTS = 'urunler',
+  CONTACT = 'iletisim'
+}
+

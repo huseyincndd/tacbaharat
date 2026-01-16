@@ -1,0 +1,581 @@
+hero.tsx:
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { SectionId } from '../types';
+
+const Hero: React.FC = () => {
+  return (
+    <div id={SectionId.HOME} className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=2670&auto=format&fit=crop" 
+          alt="Çeşitli baharatlar" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-red/90 via-brand-red/70 to-transparent"></div>
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="max-w-2xl text-white">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-gold/50 bg-brand-red/30 backdrop-blur-sm mb-6">
+                <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                <span className="text-xs font-semibold tracking-wider uppercase text-brand-gold">Yeni Hasat Ürünler Stokta</span>
+            </div>
+          
+          <h1 className="font-serif text-5xl md:text-7xl font-bold leading-tight mb-6">
+            Doğadan Sofranıza <br />
+            <span className="text-brand-gold italic">Lezzetin Tacı</span>
+          </h1>
+          
+          <p className="text-lg md:text-xl text-gray-200 mb-10 leading-relaxed font-light">
+            En taze, en doğal ve en kaliteli baharatları özenle seçiyor, 
+            Taç Baharat güvencesiyle mutfaklarınıza getiriyoruz. 
+            Yemeklerinizin lezzet sırrı olmaya adayız.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4">
+            <a 
+              href={`#${SectionId.PRODUCTS}`}
+              className="inline-flex items-center justify-center px-8 py-4 bg-brand-gold text-brand-red font-bold rounded-sm shadow-lg hover:bg-white transition-all duration-300 transform hover:-translate-y-1 group"
+            >
+              Ürünleri Keşfet
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a 
+              href={`#${SectionId.ABOUT}`}
+              className="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-bold rounded-sm hover:bg-white hover:text-brand-red transition-all duration-300"
+            >
+              Hikayemiz
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Hero;
+
+navbar.tsx:
+import React, { useState, useEffect } from 'react';
+import { Menu, X, ShoppingBag, Search, Phone } from 'lucide-react';
+import { Logo } from './ui/Logo';
+import { SectionId } from '../types';
+
+const Navbar: React.FC = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { label: 'Ana Sayfa', href: `#${SectionId.HOME}` },
+    { label: 'Hakkımızda', href: `#${SectionId.ABOUT}` },
+    { label: 'Ürünlerimiz', href: `#${SectionId.PRODUCTS}` },
+    { label: 'İletişim', href: `#${SectionId.CONTACT}` },
+  ];
+
+  return (
+    <nav 
+      className={`fixed w-full z-50 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-white shadow-md py-2' 
+          : 'bg-transparent py-4'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center">
+          
+          {/* Logo */}
+          <div className="flex-shrink-0">
+             {/* When scrolled, we use a slightly smaller logo scaling if desired, 
+                 but here we keep size consistent, just changing variant if background was dark. 
+                 Since hero is an image, we default to dark text on scroll, white on top? 
+                 Actually, let's keep a consistent brand-colored logo on a white strip or 
+                 white logo on transparent. */}
+             <a href="#" className="block">
+                {/* Simplified logic: Always dark variant logo for readability unless on specific dark hero 
+                    but simpler to use a white background navbar on scroll */}
+                <Logo variant={!isScrolled ? 'light' : 'dark'} className={isScrolled ? 'scale-90 transition-transform' : 'scale-100 transition-transform'} />
+             </a>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className={`text-sm font-medium uppercase tracking-wide transition-colors ${
+                  isScrolled ? 'text-gray-800 hover:text-brand-red' : 'text-white hover:text-brand-gold'
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Icons */}
+          <div className="hidden md:flex items-center space-x-4">
+            <button className={`${isScrolled ? 'text-gray-600' : 'text-white'} hover:text-brand-gold transition-colors`}>
+              <Search className="w-5 h-5" />
+            </button>
+            <button className={`${isScrolled ? 'text-gray-600' : 'text-white'} hover:text-brand-gold transition-colors relative`}>
+              <ShoppingBag className="w-5 h-5" />
+              <span className="absolute -top-1 -right-1 bg-brand-gold text-white text-[10px] font-bold px-1 rounded-full">0</span>
+            </button>
+            <a 
+                href={`#${SectionId.CONTACT}`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
+                isScrolled 
+                    ? 'bg-brand-red text-white hover:bg-red-900' 
+                    : 'bg-brand-gold text-brand-red hover:bg-white hover:text-brand-red'
+                }`}
+            >
+                <Phone className="w-3 h-3" />
+                <span>Sipariş Hattı</span>
+            </a>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className={`${isScrolled ? 'text-gray-800' : 'text-white'} hover:text-brand-gold focus:outline-none`}
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-white absolute top-full left-0 w-full shadow-lg border-t border-gray-100">
+          <div className="px-4 pt-2 pb-6 space-y-2">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-red hover:bg-red-50 rounded-md"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+             <div className="pt-4 border-t border-gray-100 flex gap-4 justify-center">
+                <button className="text-gray-600 hover:text-brand-red"><Search className="w-6 h-6" /></button>
+                <button className="text-gray-600 hover:text-brand-red"><ShoppingBag className="w-6 h-6" /></button>
+             </div>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;
+
+AboutSection.tsx:
+import React from 'react';
+import { SectionId } from '../types';
+import { CheckCircle2 } from 'lucide-react';
+
+const AboutSection: React.FC = () => {
+  return (
+    <section id={SectionId.ABOUT} className="py-20 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row items-center gap-16">
+          
+          {/* Image Side */}
+          <div className="w-full lg:w-1/2 relative">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+              <img 
+                src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?q=80&w=2670&auto=format&fit=crop" 
+                alt="Baharat Pazarında Taç Baharat" 
+                className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-brand-red/10"></div>
+            </div>
+            {/* Floating Badge */}
+            <div className="absolute -bottom-6 -right-6 bg-brand-gold p-6 rounded-xl shadow-xl hidden md:block">
+              <p className="text-brand-red font-serif text-4xl font-bold">Yeni</p>
+              <p className="text-brand-red text-sm font-bold uppercase tracking-wide">Heyecan</p>
+            </div>
+          </div>
+
+          {/* Text Side */}
+          <div className="w-full lg:w-1/2">
+            <span className="text-brand-gold font-bold uppercase tracking-widest text-sm mb-2 block">Hakkımızda</span>
+            <h2 className="text-4xl font-serif font-bold text-gray-900 mb-6 leading-tight">
+              Mutfaklarınıza Değer Katmak İçin <span className="text-brand-red">Yola Çıktık</span>
+            </h2>
+            <p className="text-gray-600 mb-6 text-lg leading-relaxed">
+              Taç Baharat olarak, doğanın bize sunduğu en saf lezzetleri sofralarınıza taşıyoruz. 
+              Henüz yeni bir marka olmamıza rağmen, arkamızda köklü bir kalite anlayışı ve 
+              tutku barındırıyoruz. Amacımız sadece baharat satmak değil, yemek kültürünüze 
+              bir tutam mutluluk eklemektir.
+            </p>
+            
+            <div className="space-y-4 mb-8">
+              {[
+                "Yerli ve doğal üretim süreçleri",
+                "Yüksek kalite standartlarında paketleme",
+                "Müşteri memnuniyeti odaklı hizmet",
+                "Şeffaf ve güvenilir ticaret anlayışı"
+              ].map((item, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-brand-green flex-shrink-0" />
+                  <span className="text-gray-800 font-medium">{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <button className="bg-brand-red text-white px-8 py-3 rounded-sm font-bold shadow-lg hover:bg-red-800 hover:shadow-xl transition-all duration-300">
+              Bizimle Tanışın
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutSection;
+
+
+features.tsx:
+import React from 'react';
+import { ShieldCheck, Truck, Leaf, Award } from 'lucide-react';
+
+const Features: React.FC = () => {
+  const features = [
+    {
+      icon: <Leaf className="w-10 h-10" />,
+      title: "%100 Doğal",
+      description: "Katkı maddesi içermeyen, tarladan sofranıza en doğal haliyle."
+    },
+    {
+      icon: <ShieldCheck className="w-10 h-10" />,
+      title: "Güvenilir Üretim",
+      description: "Hijyenik tesislerimizde, gıda güvenliği standartlarına uygun paketleme."
+    },
+    {
+      icon: <Truck className="w-10 h-10" />,
+      title: "Hızlı Teslimat",
+      description: "Özel korumalı paketlerimizle tazeliği bozulmadan kapınızda."
+    },
+    {
+      icon: <Award className="w-10 h-10" />,
+      title: "Premium Kalite",
+      description: "Yılların tecrübesiyle seçilen en kaliteli mahsuller."
+    }
+  ];
+
+  return (
+    <section className="py-16 bg-white relative -mt-20 z-20 mx-4 md:mx-auto max-w-7xl rounded-xl shadow-xl border-b-4 border-brand-gold">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-8">
+        {features.map((feature, index) => (
+          <div key={index} className="flex flex-col items-center text-center group">
+            <div className="mb-4 p-4 bg-brand-cream rounded-full text-brand-red group-hover:bg-brand-red group-hover:text-brand-gold transition-colors duration-300">
+              {feature.icon}
+            </div>
+            <h3 className="text-xl font-serif font-bold text-gray-900 mb-2">{feature.title}</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Features;
+
+footer.tsx:
+import React from 'react';
+import { Logo } from './ui/Logo';
+import { Facebook, Instagram, Twitter, MapPin, Phone, Mail } from 'lucide-react';
+import { SectionId } from '../types';
+
+const Footer: React.FC = () => {
+  return (
+    <footer id={SectionId.CONTACT} className="bg-brand-red text-white pt-20 pb-10 border-t-8 border-brand-gold">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          
+          {/* Brand Info */}
+          <div className="space-y-6">
+            <div className="bg-white/10 p-4 rounded-lg inline-block backdrop-blur-sm">
+                <Logo variant="light" />
+            </div>
+            <p className="text-gray-300 leading-relaxed text-sm">
+              Taç Baharat, lezzetin ve kalitenin buluşma noktası. 
+              Doğal, taze ve güvenilir ürünlerimizle mutfaklarınızın vazgeçilmezi olmaya adayız.
+            </p>
+            <div className="flex space-x-4">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-red transition-all">
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-red transition-all">
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-red transition-all">
+                <Twitter className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-xl font-serif font-bold text-brand-gold mb-6">Hızlı Erişim</h4>
+            <ul className="space-y-3 text-sm">
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Ana Sayfa</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Kurumsal</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Ürünlerimiz</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Blog</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">İletişim</a></li>
+            </ul>
+          </div>
+
+          {/* Categories */}
+          <div>
+            <h4 className="text-xl font-serif font-bold text-brand-gold mb-6">Ürün Kategorileri</h4>
+            <ul className="space-y-3 text-sm">
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Biber Grubu</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Kekik & Nane</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Kimyon & Karabiber</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Pasta Malzemeleri</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white hover:translate-x-1 transition-transform inline-block">Karışımlar</a></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-xl font-serif font-bold text-brand-gold mb-6">İletişim</h4>
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-brand-gold flex-shrink-0 mt-1" />
+                <span className="text-gray-300">Gıda Çarşısı Yenişehir Mah. 1234. Sokak No:10<br/>Konak / İzmir</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-brand-gold flex-shrink-0" />
+                <span className="text-gray-300">+90 232 123 45 67</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-brand-gold flex-shrink-0" />
+                <span className="text-gray-300">info@tacbaharat.com.tr</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-400 text-xs text-center md:text-left">
+            &copy; 2024 Taç Baharat. Tüm hakları saklıdır.
+          </p>
+          <div className="flex items-center gap-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/MasterCard_Logo.svg/1280px-MasterCard_Logo.svg.png" alt="Mastercard" className="h-6 opacity-60 grayscale hover:grayscale-0 transition-all" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa" className="h-4 opacity-60 grayscale hover:grayscale-0 transition-all" />
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+
+
+ProductCard.tsx:
+import React from 'react';
+import { Plus, Star } from 'lucide-react';
+import { Product } from '../types';
+import { Logo } from './ui/Logo';
+
+interface ProductCardProps {
+  product: Product;
+}
+
+const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  return (
+    <div className="group relative flex flex-col h-full bg-white rounded-lg overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100">
+      
+      {/* Badge Tags */}
+      <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">
+        {product.isNew && (
+            <span className="bg-brand-green text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider rounded-sm shadow-sm">Yeni</span>
+        )}
+        {product.isBestSeller && (
+            <span className="bg-brand-gold text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider rounded-sm shadow-sm">Çok Satan</span>
+        )}
+      </div>
+
+      {/* Image Container - Mimicking the "Clear Window" of the package */}
+      <div className="relative h-64 overflow-hidden bg-brand-cream">
+        <img 
+          src={product.image} 
+          alt={product.name} 
+          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 mix-blend-multiply opacity-90"
+        />
+        {/* Shine effect overlay */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+      </div>
+
+      {/* Package-like Design Bottom (Red Section) */}
+      <div className="relative bg-brand-red text-white p-4 flex-grow flex flex-col items-center text-center mt-[-20px] pt-8 rounded-t-[2rem] z-10 border-t-2 border-brand-gold shadow-[0_-5px_15px_rgba(0,0,0,0.1)]">
+        
+        {/* Mini Logo Branding on the package */}
+        <div className="mb-2 opacity-80">
+            <Logo variant="light" className="scale-50 origin-center" />
+        </div>
+
+        <h3 className="text-xl font-serif font-bold text-brand-gold mb-1 tracking-wide">{product.name}</h3>
+        <p className="text-xs text-gray-300 uppercase tracking-widest mb-4">{product.category}</p>
+        
+        <div className="flex items-center gap-1 mb-4">
+            {[1,2,3,4,5].map(i => (
+                <Star key={i} className="w-3 h-3 text-brand-gold fill-current" />
+            ))}
+            <span className="text-[10px] text-gray-300 ml-1">(4.9)</span>
+        </div>
+
+        <div className="mt-auto w-full flex items-center justify-between border-t border-white/10 pt-4">
+            <span className="text-xl font-bold text-white">{product.price.toFixed(2)} ₺</span>
+            <button className="w-8 h-8 rounded-full bg-brand-gold text-brand-red flex items-center justify-center hover:bg-white hover:text-brand-red transition-colors">
+                <Plus className="w-5 h-5" />
+            </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProductCard;
+
+
+
+
+ProductSection.tsx:
+import React from 'react';
+import ProductCard from './ProductCard';
+import { Product, SectionId } from '../types';
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: "Acı Pul Biber",
+    category: "Biber Grubu",
+    price: 85.00,
+    image: "https://images.unsplash.com/photo-1599940859674-a7fef05b94ae?q=80&w=800&auto=format&fit=crop",
+    isBestSeller: true
+  },
+  {
+    id: 2,
+    name: "Özel Karabiber",
+    category: "Temel Baharatlar",
+    price: 120.00,
+    image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=800&auto=format&fit=crop",
+  },
+  {
+    id: 3,
+    name: "Dağ Kekiği",
+    category: "Otlar",
+    price: 65.00,
+    image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=800&auto=format&fit=crop",
+    isNew: true
+  },
+  {
+    id: 4,
+    name: "Kimyon",
+    category: "Temel Baharatlar",
+    price: 90.00,
+    image: "https://images.unsplash.com/photo-1596040033282-3599957d3893?q=80&w=800&auto=format&fit=crop",
+    isBestSeller: true
+  }
+];
+
+const ProductSection: React.FC = () => {
+  return (
+    <section id={SectionId.PRODUCTS} className="py-20 bg-brand-cream/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <span className="text-brand-red font-bold uppercase tracking-widest text-sm mb-2 block">Lezzet Sırlarımız</span>
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-4">
+            Öne Çıkan <span className="text-brand-red">Ürünlerimiz</span>
+          </h2>
+          <div className="w-24 h-1 bg-brand-gold mx-auto rounded-full"></div>
+          <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+            Yemeklerinize eşsiz tatlar katacak, özenle seçilmiş en popüler baharatlarımızı keşfedin.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <button className="px-8 py-3 border-2 border-brand-red text-brand-red font-bold uppercase tracking-wide hover:bg-brand-red hover:text-white transition-colors duration-300 rounded-sm">
+            Tüm Ürünleri Gör
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ProductSection;
+
+
+ui/logo.tsx:
+import React from 'react';
+import { Crown, Leaf } from 'lucide-react';
+
+interface LogoProps {
+  className?: string;
+  variant?: 'light' | 'dark';
+}
+
+export const Logo: React.FC<LogoProps> = ({ className = "", variant = 'dark' }) => {
+  const textColor = variant === 'light' ? 'text-white' : 'text-brand-red';
+  const subTextColor = variant === 'light' ? 'text-brand-gold' : 'text-brand-gold';
+
+  return (
+    <div className={`flex flex-col items-center justify-center select-none ${className}`}>
+      <div className="relative flex flex-col items-center">
+        {/* Crown Icon */}
+        <Crown className="w-8 h-8 text-brand-gold mb-1" strokeWidth={1.5} fill="currentColor" />
+        
+        {/* Main Text */}
+        <h1 className={`font-serif text-2xl tracking-widest font-bold leading-none ${textColor}`}>
+          TAÇ
+        </h1>
+        <h1 className={`font-serif text-xl tracking-wider font-bold leading-none ${textColor}`}>
+          BAHARAT
+        </h1>
+
+        {/* Decorative Elements (Leaf & Lines) */}
+        <div className="flex items-center gap-2 mt-1">
+          <div className={`h-[1px] w-4 ${variant === 'light' ? 'bg-brand-gold' : 'bg-brand-red'}`}></div>
+          <Leaf className="w-4 h-4 text-brand-green" fill="currentColor" />
+          <div className={`h-[1px] w-4 ${variant === 'light' ? 'bg-brand-gold' : 'bg-brand-red'}`}></div>
+        </div>
+        
+        {/* Slogan */}
+        <span className={`text-[0.65rem] uppercase tracking-[0.2em] font-medium mt-1 ${subTextColor}`}>
+          Lezzetin Tacı
+        </span>
+      </div>
+    </div>
+  );
+};
